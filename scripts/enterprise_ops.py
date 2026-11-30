@@ -78,7 +78,7 @@ def generate_robots_txt(out_path: str = "robots.txt") -> str:
 # 6. Generate sitemap.xml dinamis dengan tanggal build terbaru
 def generate_sitemap_xml(out_path: str = "sitemap.xml") -> str:
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    routes = ["", "#services", "#architecture", "#vector-lab", "#portfolio", "#reviews", "#estimator"]
+    routes = [""]
     entries = []
     for route in routes:
         prio = "1.0" if route == "" else "0.8"
