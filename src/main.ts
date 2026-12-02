@@ -1635,11 +1635,13 @@ function getProjectImages(p: ProjectItem): { desktop: string; mobile: string; ur
     mobile: './images/vector-hp.jpg',
     url: 'vector-hd.svg',
   };
-}
+
 return {
     desktop: './images/nans-ai-desktop.jpg',
     mobile: './images/nans-ai-hp.jpg',
     url: 'nans-dev-ai.io'
+ };
+}
   
 function getProjectMockupHTML(p: ProjectItem): string {
   const media = getProjectImages(p);
