@@ -54,7 +54,15 @@ payload = {
             "stack": ["Vector Geometry", "Brand System", "3D/2D Assets"],
             "url": "#vector-lab"
         },
-           
+        {
+            "id": "Nans-Dev-AI",
+            "title": "Nans Dev AI - Teman Ngobrol Cerdas Yang Siap Bantu Kamu Kapanpun, Dimanapun",
+            "category": "AI Chat",
+            "badge": "Nans Dev AI Chat",
+            "desc": "Ngobrol, curhat, tanya bisnis & bikin website bareng AI Nans Dev. Respon cepat, santai, siap bantu 24/7",
+            "stack": ["AI Chat, Web App, PWA"],
+            "url": "https://nans-ai.github.io/"
+        },
     ],
     "services": [
         {
@@ -81,9 +89,15 @@ payload = {
             "desc": "Integrasi asisten cerdas berbasis cloud AI dan otomasi alur bisnis untuk menjawab pertanyaan pelanggan, kalkulasi estimasi, serta konversi langsung ke WhatsApp secara real-time.",
             "specs": ["Custom AI Persona & Knowledge Base", "Real-Time Q&A & Lead Capture", "WhatsApp & Omnichannel Handover"]
         },
+        {
+            "code": "05"
+            "title": "AI Live Assistant & Chatbot",    
+            "desc": "Asisten AI yang siap ngobrol 24 Jam",
+            "specs": ["Custom Ai Persona", "Auto Reply 24/7"],
+       },     
         
         {
-            "code": "05",
+            "code": "06",
             "title": "PWA Architecture & Technical SEO",
             "desc": "Optimasi kecepatan muat sub-detik, instalasi aplikasi web langsung di layar HP pelanggan, dan struktur SEO ramah mesin pencari.",
             "specs": [
