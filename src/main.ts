@@ -1630,17 +1630,19 @@ function getProjectImages(p: ProjectItem): { desktop: string; mobile: string; ur
       url: 'bizsnap.id/directory',
     };
   }
+    if (t.includes('nans') || p.id === 'nans-ai') {
+    return {
+      desktop: './images/nans-ai-desktop.jpg',
+      mobile: './images/nans-ai-hp.jpg',
+      url: 'nans-dev-ai.io',
+    };
+  }
+
   return {
     desktop: './images/vector-desktop.jpg',
     mobile: './images/vector-hp.jpg',
     url: 'vector-hd.svg',
   };
-
-return {
-    desktop: './images/nans-ai-desktop.jpg',
-    mobile: './images/nans-ai-hp.jpg',
-    url: 'nans-dev-ai.io'
- };
 }
   
 function getProjectMockupHTML(p: ProjectItem): string {
