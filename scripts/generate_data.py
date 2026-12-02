@@ -90,10 +90,10 @@ payload = {
             "specs": ["Custom AI Persona & Knowledge Base", "Real-Time Q&A & Lead Capture", "WhatsApp & Omnichannel Handover"]
         },
         {
-            "code": "05"
+            "code": "05",
             "title": "AI Live Assistant & Chatbot",    
             "desc": "Asisten AI yang siap ngobrol 24 Jam",
-            "specs": ["Custom Ai Persona", "Auto Reply 24/7"],
+            "specs": ["Custom Ai Persona", "Auto Reply 24/7"]
        },     
         
         {
