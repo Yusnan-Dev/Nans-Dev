@@ -712,6 +712,7 @@ function setupCommandPalette(): void {
     { label: 'Buka Portofolio Web: KlinPro Express Laundry', tag: 'WEB APP', run: () => window.open('https://klinpro-express-laundry.github.io/', '_blank') },
     { label: 'Buka Portofolio Web: TokoBukYul E-Commerce', tag: 'STORE', run: () => window.open('https://tokobukyul.github.io/TokoBukYul/', '_blank') },
     { label: 'Buka Portofolio Web: Laundry God', tag: 'WEB APP', run: () => window.open('https://laundry-god.github.io/', '_blank') },
+    { label: 'Eksploradi AI Live: Nans Dev AI', tag: 'AI Chat', run: () => window.open('https://nans-ai.github.io/', '_blank') },
     { label: 'Eksplorasi Platform Direktori: bizsnap', tag: 'SYSTEM', run: () => location.assign('#portfolio') },
     { label: 'Jalankan Live Lighthouse Performance Audit', tag: 'BENCHMARK', run: () => { location.assign('#blueprint'); document.getElementById('run-audit-btn')?.click(); } },
     { label: 'Uji Ketajaman Logo di Vector 3D Lab', tag: 'VECTOR', run: () => location.assign('#vector-lab') },
@@ -1635,7 +1636,11 @@ function getProjectImages(p: ProjectItem): { desktop: string; mobile: string; ur
     url: 'vector-hd.svg',
   };
 }
-
+return {
+    desktop: './images/nans-ai-desktop.jpg',
+    mobile: './images/nans-ai-hp.jpg',
+    url: 'nans-dev-ai.io'
+  
 function getProjectMockupHTML(p: ProjectItem): string {
   const media = getProjectImages(p);
   return `
