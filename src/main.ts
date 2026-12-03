@@ -1173,7 +1173,9 @@ Kontak Resmi: WA ${WHATSAPP_DISPLAY} | Fastwork ${FASTWORK_ID} | ${CONTACT_EMAIL
     const items = checkedBoxes.length > 0
       ? checkedBoxes.map((cb) => {
        const qty = Number(cb.dataset.qty || 1);
-       const d = Number(cb.dataset.days || 2) * qty;
+       const d = cb.classList.contains('est-qty-check')
+            ? Math.floor(qty / 3) + 1
+            : Number(cb.dataset.days || 2) * qty;
        const costNum = Number(isUsd ? cb.dataset.usd || 0 : cb.dataset.idr || 0) * qty;
        const costFmt = isUsd ? `$${costNum.toLocaleString('en-US')} USD` : `Rp ${costNum.toLocaleString('id-ID')}`;
        return { name: cb.value, days: `${d} Hari Kerja`, price: costFmt };
@@ -1898,8 +1900,8 @@ function setupEstimator(): void {
     if (metaEl) {
       const unitIdr = Number(cb.dataset.idr || 0) * qty;
       const unitUsd = Number(cb.dataset.usd || 0) * qty;
-      const unitDays = Number(cb.dataset.days || 0) * qty;
-
+      const unitDays = Math.floor(qty / 3) + 1;
+      
       const idrText = unitIdr >= 1000000
         ? `${(unitIdr / 1000000).toLocaleString('id-ID')}jt`
         : `${(unitIdr / 1000).toLocaleString('id-ID')}rb`;
@@ -1959,14 +1961,19 @@ function setupEstimator(): void {
   const calculate = () => {
     let totalDays = 0, totalCost = 0;
     const selected: string[] = [];
-    checkboxes.forEach((cb) => {
+      checkboxes.forEach((cb) => {
       if (cb.checked) {
         const qty = Number(cb.dataset.qty || 1);
-        totalDays += Number(cb.dataset.days || 0) * qty;
+        const itemDays = cb.classList.contains('est-qty-check')
+          ? Math.floor(qty / 3) + 1
+          : Number(cb.dataset.days || 0) * qty;
+
+        totalDays += itemDays;
         totalCost += Number(activeCurrency === 'IDR' ? cb.dataset.idr || 0 : cb.dataset.usd || 0) * qty;
         selected.push(cb.value);
       }
     });
+
     priceDisplay.textContent = totalCost > 0
       ? formatMoney(totalCost, activeCurrency)
       : (activeCurrency === 'IDR' ? 'Rp 0' : '$0 USD');
