@@ -1880,6 +1880,57 @@ function setupEstimator(): void {
   const formatMoney = (amount: number, curr: 'IDR' | 'USD') =>
     curr === 'IDR' ? 'Rp ' + amount.toLocaleString('id-ID') : '$' + amount.toLocaleString('en-US') + ' USD';
 
+  // Helper update tampilan teks & harga item yg punya tombol - / +
+  const updateQtyItemUI = (qtyGroup: HTMLElement, qty: number) => {
+    const cb = qtyGroup.querySelector<HTMLInputElement>('.est-qty-check');
+    const titleEl = qtyGroup.querySelector<HTMLElement>('.qty-title-text');
+    const metaEl = qtyGroup.querySelector<HTMLElement>('.meta-tag');
+    const valEl = qtyGroup.querySelector<HTMLElement>('.qty-val');
+    if (!cb) return;
+
+    cb.dataset.qty = String(qty);
+    cb.value = `  ↳ Tambahan ${qty} Halaman`;
+    if (titleEl) titleEl.textContent = `Tambahan ${qty} Halaman`;
+    if (valEl) valEl.textContent = String(qty);
+
+    if (metaEl) {
+      const unitIdr = Number(cb.dataset.idr || 0) * qty;
+      const unitUsd = Number(cb.dataset.usd || 0) * qty;
+      const unitDays = Number(cb.dataset.days || 0) * qty;
+      const idrLabel = `+Rp ${(unitIdr / 1000).toLocaleString('id-ID')}rb • +${unitDays} Hari`;
+      const usdLabel = `+$${unitUsd} • +${unitDays} Days`;
+      metaEl.dataset.idr = idrLabel;
+      metaEl.dataset.usd = usdLabel;
+      metaEl.textContent = activeCurrency === 'IDR' ? idrLabel : usdLabel;
+    }
+  };
+
+  // Setup tombol - dan +
+  document.querySelectorAll<HTMLElement>('.est-qty-group').forEach((qtyGroup) => {
+    const cb = qtyGroup.querySelector<HTMLInputElement>('.est-qty-check');
+    const minusBtn = qtyGroup.querySelector<HTMLButtonElement>('.qty-minus');
+    const plusBtn = qtyGroup.querySelector<HTMLButtonElement>('.qty-plus');
+    if (!cb || !minusBtn || !plusBtn) return;
+
+    plusBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      sfx.playUiClick(680);
+      const nextQty = Number(cb.dataset.qty || 1) + 1;
+      updateQtyItemUI(qtyGroup, nextQty);
+      calculate();
+    });
+
+    minusBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const currQty = Number(cb.dataset.qty || 1);
+      if (currQty > 1) {
+        sfx.playUiClick(520);
+        updateQtyItemUI(qtyGroup, currQty - 1);
+        calculate();
+      }
+    });
+  });
+
   const syncDrawers = () => {
     parentCheckboxes.forEach((parentCb) => {
       const group = parentCb.closest<HTMLElement>('.est-group');
@@ -1890,6 +1941,10 @@ function setupEstimator(): void {
         group.querySelectorAll<HTMLInputElement>('.est-sub-check').forEach((sub) => {
           sub.checked = false;
         });
+        group.querySelectorAll<HTMLElement>('.est-qty-group').forEach((qg) => {
+          qg.classList.remove('open');
+          updateQtyItemUI(qg, 1);
+        });
       }
     });
   };
@@ -1899,8 +1954,9 @@ function setupEstimator(): void {
     const selected: string[] = [];
     checkboxes.forEach((cb) => {
       if (cb.checked) {
-        totalDays += Number(cb.dataset.days || 0);
-        totalCost += Number(activeCurrency === 'IDR' ? cb.dataset.idr || 0 : cb.dataset.usd || 0);
+        const qty = Number(cb.dataset.qty || 1);
+        totalDays += Number(cb.dataset.days || 0) * qty;
+        totalCost += Number(activeCurrency === 'IDR' ? cb.dataset.idr || 0 : cb.dataset.usd || 0) * qty;
         selected.push(cb.value);
       }
     });
@@ -1926,16 +1982,22 @@ function setupEstimator(): void {
     calculate();
   }));
 
-    checkboxes.forEach((cb) => cb.addEventListener('change', () => {
+  checkboxes.forEach((cb) => cb.addEventListener('change', () => {
     sfx.playUiClick(cb.checked ? 620 : 460);
     requestAnimationFrame(() => {
       if (cb.classList.contains('est-parent-check')) {
         syncDrawers();
       }
+      if (cb.classList.contains('est-qty-check')) {
+        const qtyGroup = cb.closest<HTMLElement>('.est-qty-group');
+        if (qtyGroup) {
+          qtyGroup.classList.toggle('open', cb.checked);
+          if (!cb.checked) updateQtyItemUI(qtyGroup, 1);
+        }
+      }
       calculate();
     });
   }));
-  
 
   syncDrawers();
   calculate();
@@ -1951,7 +2013,8 @@ function setupEstimator(): void {
       : `Hello *Nans Dev*, I would like to discuss a project brief:\n\n*Name / Brand:* ${brand}\n*Selected Modules:*\n${modulesList}\n\n*Estimated Budget:* ${estPriceStr}\n*Estimated Delivery:* ${totalDays} Business Days\n*Notes:* ${notes}\n\nLooking forward to working together!`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(briefMessage)}`, '_blank');
   });
- }
+}
+
         
 
 document.addEventListener('DOMContentLoaded', bootApp);
