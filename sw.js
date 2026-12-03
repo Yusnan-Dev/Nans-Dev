@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nans-dev-pwa-v18.70';
+const CACHE_NAME = 'nans-dev-pwa-v18.75';
 const ASSETS = [
   './',
   './index.html',
