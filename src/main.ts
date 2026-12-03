@@ -1172,13 +1172,15 @@ Kontak Resmi: WA ${WHATSAPP_DISPLAY} | Fastwork ${FASTWORK_ID} | ${CONTACT_EMAIL
     const checkedBoxes = Array.from(document.querySelectorAll<HTMLInputElement>('.est-check:checked'));
     const items = checkedBoxes.length > 0
       ? checkedBoxes.map((cb) => {
-          const d = Number(cb.dataset.days || 2);
-          const costNum = Number(isUsd ? cb.dataset.usd || 0 : cb.dataset.idr || 0);
-          const costFmt = isUsd ? `$${costNum.toLocaleString('en-US')} USD` : `Rp ${costNum.toLocaleString('id-ID')}`;
-          return { name: cb.value, days: `${d} Hari Kerja`, price: costFmt };
-        })
-      : [{ name: 'Konsultasi Arsitektur Web & Identitas Visual', days: '1–3 Hari Kerja', price: 'Custom Quote' }];
-
+       const qty = Number(cb.dataset.qty || 1);
+       const d = Number(cb.dataset.days || 2) * qty;
+       const costNum = Number(isUsd ? cb.dataset.usd || 0 : cb.dataset.idr || 0) * qty;
+       const costFmt = isUsd ? `$${costNum.toLocaleString('en-US')} USD` : `Rp ${costNum.toLocaleString('id-ID')}`;
+       return { name: cb.value, days: `${d} Hari Kerja`, price: costFmt };
+     })
+    : [{ name: 'Konsultasi Arsitektur Web & Identitas Visual', days: '1–3 Hari Kerja', price: 'Custom Quote' }];
+    
+    
     const now = new Date();
     const docNum = `QT-ND-${now.getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
     const dateStr = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
