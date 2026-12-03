@@ -1899,12 +1899,17 @@ function setupEstimator(): void {
       const unitIdr = Number(cb.dataset.idr || 0) * qty;
       const unitUsd = Number(cb.dataset.usd || 0) * qty;
       const unitDays = Number(cb.dataset.days || 0) * qty;
-      const idrLabel = `+Rp ${(unitIdr / 1000).toLocaleString('id-ID')}rb • +${unitDays} Hari`;
+
+      const idrText = unitIdr >= 1000000
+        ? `${(unitIdr / 1000000).toLocaleString('id-ID')}jt`
+        : `${(unitIdr / 1000).toLocaleString('id-ID')}rb`;
+
+      const idrLabel = `+Rp ${idrText} • +${unitDays} Hari`;
       const usdLabel = `+$${unitUsd} • +${unitDays} Days`;
       metaEl.dataset.idr = idrLabel;
       metaEl.dataset.usd = usdLabel;
       metaEl.textContent = activeCurrency === 'IDR' ? idrLabel : usdLabel;
-    }
+    }    
   };
 
   // Setup tombol - dan +
